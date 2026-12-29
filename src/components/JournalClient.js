@@ -43,7 +43,11 @@ export default function JournalClient({ articles = [], categories = [] }) {
           <article key={article.slug} className="journal-item">
             <Link
               href={`/pages/information-corner/${article.slug}`}
-              className="journal-thumb"
+              className={
+                article.image.isLogo
+                  ? "journal-thumb journal-thumb-logo"
+                  : "journal-thumb"
+              }
               tabIndex={-1}
               aria-hidden="true"
             >
@@ -55,22 +59,24 @@ export default function JournalClient({ articles = [], categories = [] }) {
                 loading="lazy"
               />
             </Link>
-            <div className="journal-meta">
-              <span>{article.category}</span>
-              <span>{article.readTime}</span>
-            </div>
-            <h2>
-              <Link href={`/pages/information-corner/${article.slug}`}>
-                {article.title}
+            <div className="journal-body">
+              <div className="journal-meta">
+                <span>{article.category}</span>
+                <span>{article.readTime}</span>
+              </div>
+              <h2>
+                <Link href={`/pages/information-corner/${article.slug}`}>
+                  {article.title}
+                </Link>
+              </h2>
+              <p>{article.excerpt}</p>
+              <Link
+                href={`/pages/information-corner/${article.slug}`}
+                className="text-link journal-read"
+              >
+                Read article →
               </Link>
-            </h2>
-            <p>{article.excerpt}</p>
-            <Link
-              href={`/pages/information-corner/${article.slug}`}
-              className="text-link journal-read"
-            >
-              Read article →
-            </Link>
+            </div>
           </article>
         ))}
       </div>

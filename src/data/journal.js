@@ -1,7 +1,8 @@
 export const journalCategories = [
   { key: "Moringa", label: "Moringa" },
+  { key: "Farming & Processing", label: "Farming & Processing" },
   { key: "Wellness", label: "Wellness" },
-  { key: "Recipes", label: "Recipes" },
+  { key: "Brand Journey", label: "Brand Journey" },
 ];
 
 export const journalArticles = [
@@ -34,6 +35,38 @@ export const journalArticles = [
     ],
   },
   {
+    slug: "from-seed-to-finished-product",
+    category: "Farming & Processing",
+    title: "From Seed to Finished Product",
+    excerpt:
+      "How MOREVA selectively harvests moringa leaves, dries them in a solar tunnel, and mills them using a stainless steel multi mill.",
+    readTime: "3 min read",
+    image: {
+      src: "/images/dryer.webp",
+      width: 1788,
+      height: 1340,
+      alt: "Fresh moringa leaves drying inside the MOREVA solar tunnel dryer",
+    },
+    sections: [
+      {
+        heading: "Selective leaf harvesting",
+        body: "Instead of breaking entire branches and processing them together, we selectively harvest the leaves themselves, avoiding the inclusion of stems and branches during harvesting.",
+      },
+      {
+        heading: "Solar tunnel drying",
+        body: "We dehydrate moringa leaves in a controlled solar tunnel dryer on the farm rather than relying on open-air drying.",
+      },
+      {
+        heading: "Stainless steel multi mill processing",
+        body: "For milling dried moringa leaves into powder, we use a stainless steel multi mill rather than a conventional pulverizer.",
+      },
+      {
+        heading: "Organic conversion journey",
+        body: "Our farm is currently in its second year of organic conversion, so we do not claim certified organic status. As part of our cultivation approach, we prepare our own natural farm inputs using naturally sourced ingredients.",
+      },
+    ],
+  },
+  {
     slug: "three-easy-ways-to-begin",
     category: "Wellness",
     title: "Three Easy Ways to Begin",
@@ -62,27 +95,60 @@ export const journalArticles = [
     ],
   },
   {
-    slug: "moringa-paratha",
-    category: "Recipes",
-    title: "Tonight, Try It in a Paratha",
-    excerpt: "Makes 4. One teaspoon of moringa powder is all it takes.",
+    slug: "from-agriculture-to-everyday-wellness",
+    category: "Brand Journey",
+    title: "From Agriculture to Everyday Wellness",
+    excerpt:
+      "The mother-daughter entrepreneurial journey behind MOREVA and Sukrut Organic Agriculture Pvt. Ltd.",
     readTime: "3 min read",
     image: {
-      src: "/images/dryer.webp",
-      width: 1788,
-      height: 1340,
-      alt: "Fresh moringa leaves drying inside the MOREVA solar tunnel dryer",
+      src: "/images/logo.png",
+      width: 544,
+      height: 120,
+      alt: "MOREVA official logo",
+      isLogo: true,
     },
     sections: [
       {
-        heading: "Ingredients",
-        body: "1 cup atta, 1 teaspoon MOREVA Moringa Powder, salt to taste, ¼ teaspoon ajwain if you like it, water, and ghee or oil for cooking.",
+        heading: "Our agricultural roots",
+        body: "Behind MOREVA is Sukrut Organic Agriculture Pvt. Ltd., an agricultural business built around working with nature. Rather than selling moringa as a raw commodity, we chose to sow our own seeds and manage cultivation, harvesting, washing, dehydration, milling, processing, and packaging ourselves.",
       },
       {
-        heading: "Method",
-        body: "1. Mix the dry ingredients, then add water little by little and knead a soft dough. 2. Cover and rest for 15 minutes. 3. Divide into 4 and roll each one out. 4. Cook on a hot tawa until both sides have golden spots. Brush with ghee and serve with curd.",
+        heading: "A mother-daughter partnership",
+        body: "MOREVA is a mother-daughter entrepreneurial journey—a shared ambition to build a business with purpose and bring an agricultural product into everyday wellness.",
+      },
+      {
+        heading: "Building for the future",
+        body: "As we grow, we are strengthening our agricultural practices, developing structured traceability practices from farm to finished product, and building consumer trust through transparent communication.",
       },
     ],
+  },
+];
+
+export const journalFaqs = [
+  {
+    q: "Why did MOREVA choose moringa?",
+    a: "Moringa stood out to us as a plant with a long history of use, versatility, and growing relevance in everyday nutrition and wellness, allowing us to connect our agricultural roots with people's daily lives.",
+  },
+  {
+    q: "How does MOREVA harvest moringa leaves?",
+    a: "Instead of breaking entire branches and processing them together, we selectively harvest the leaves themselves, avoiding the inclusion of stems and branches during harvesting.",
+  },
+  {
+    q: "Why does MOREVA use a solar tunnel dryer?",
+    a: "We use a solar tunnel dryer on the farm to dehydrate moringa leaves in a controlled drying environment rather than relying on open-air drying.",
+  },
+  {
+    q: "How are the dried leaves milled?",
+    a: "We use a stainless steel multi mill rather than a conventional pulverizer as part of our in-house processing and material handling.",
+  },
+  {
+    q: "What stage is the MOREVA farm in for organic cultivation?",
+    a: "Our farm is currently in its second year of organic conversion, so we cannot claim certified organic status at this stage. As part of our cultivation approach, we prepare our own natural farm inputs using naturally sourced ingredients.",
+  },
+  {
+    q: "What is the difference between MOREVA powder and tablets?",
+    a: "Moringa Powder is 100% dried, milled moringa leaf to stir into drinks or everyday meals. Super Moringa Tablets press moringa leaf powder with moringa gum and acacia gum so you can take one with water after meals without measuring or mixing.",
   },
 ];
 

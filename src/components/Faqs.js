@@ -25,7 +25,20 @@ export default function Faqs({ items = defaultFaqs }) {
                 onClick={() => setOpenIndex(isOpen ? -1 : index)}
               >
                 <span>{item.q}</span>
-                <span className="faq-plus" aria-hidden="true" />
+                <svg
+                  className="faq-chevron"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
               </button>
             </h3>
             <div

@@ -38,7 +38,13 @@ export default async function JournalArticlePage({ params }) {
         <p className="lead">{article.excerpt}</p>
       </header>
 
-      <figure className="article-hero-img">
+      <figure
+        className={
+          article.image.isLogo
+            ? "article-hero-img article-hero-logo"
+            : "article-hero-img"
+        }
+      >
         <img
           src={article.image.src}
           width={article.image.width}

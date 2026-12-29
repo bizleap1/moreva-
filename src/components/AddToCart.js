@@ -1,16 +1,26 @@
 "use client";
 
+import { useRef } from "react";
 import { fullName } from "@/data/products";
 import { useCart } from "./CartProvider";
 
 export default function AddToCart({ product, qty = 1, showIcon = false }) {
   const { add } = useCart();
+  const lockRef = useRef(0);
+
+  const handleClick = () => {
+    const now = Date.now();
+    if (now - lockRef.current < 450) return;
+    lockRef.current = now;
+    add(product.handle, qty);
+  };
+
   return (
     <button
       className="button"
       type="button"
       aria-label={`Add ${fullName(product)} to cart`}
-      onClick={() => add(product.handle, qty)}
+      onClick={handleClick}
     >
       {showIcon && (
         <svg

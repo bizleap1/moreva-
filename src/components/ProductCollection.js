@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ProductCard from "./ProductCard";
 
 export default function ProductCollection({
@@ -8,8 +9,12 @@ export default function ProductCollection({
 }) {
   return (
     <section className="wrap section shop-section" id={id}>
-      <header className="sec-head">
+      <header className="sec-head shop-sec-head">
         <h2>{heading}</h2>
+        <Link href="/collections/products" className="text-link shop-view-all">
+          <span>View all products</span>
+          <span aria-hidden="true">→</span>
+        </Link>
       </header>
 
       {singles.length > 0 && (
@@ -22,7 +27,7 @@ export default function ProductCollection({
 
       {bundles.length > 0 && (
         <>
-          <h3 className="sub-heading">Bundles</h3>
+          <h3 className="sub-heading">Wellness Bundles</h3>
           <div className="cards">
             {bundles.map((product) => (
               <ProductCard key={product.handle} product={product} />

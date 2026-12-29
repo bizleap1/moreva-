@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import ProductCard from "@/components/ProductCard";
 import ProductDetail from "@/components/ProductDetail";
 import { fullName, getProduct, products } from "@/data/products";
 import { site } from "@/data/site";
@@ -21,7 +20,6 @@ export default async function ProductPage({ params }) {
   const p = getProduct((await params).handle);
   if (!p) notFound();
 
-  const variants = products.filter((item) => item.name === p.name);
   const related = products.filter((item) => item.handle !== p.handle).slice(0, 3);
 
   const data = {
@@ -41,21 +39,7 @@ export default async function ProductPage({ params }) {
 
   return (
     <>
-      <ProductDetail product={p} variants={variants} />
-
-      <section className="pale pdp-related">
-        <div className="wrap section">
-          <header className="sec-head pdp-related-head">
-            <h2>Related Products</h2>
-          </header>
-          <div className="cards">
-            {related.map((item) => (
-              <ProductCard key={item.handle} product={item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
+      <ProductDetail product={p} related={related} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}

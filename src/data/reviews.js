@@ -7,6 +7,8 @@ export const reviews = {
       quote: "MOREVA tablets make it so much easier to include moringa in my busy schedule!",
       author: "Shubhampatil",
       product: "120 tablets",
+      productName: "Super Moringa Tablets — 120 tablets",
+      productHandle: "moreva-super-moringa-tablets-120",
       rating: 5,
     },
     {
@@ -14,6 +16,8 @@ export const reviews = {
       quote: "A simple addition to my daily wellness routine!",
       author: "Ankush Patil",
       product: "60 tablets",
+      productName: "Super Moringa Tablets — 60 tablets",
+      productHandle: "moreva-super-moringa-tablets-60",
       rating: 5,
     },
   ],

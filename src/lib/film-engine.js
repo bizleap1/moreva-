@@ -18,7 +18,7 @@ export function filmAt(p, marks) {
 // Loads the pictures. The chapter stills come first so the chapter buttons always land on the right
 // scene, then the rest in playing order, because that is the order the film is watched in. Loading
 // a coarse spread first would leave gaps everywhere, and a gap is what makes the scroll jump.
-export function loadFilm({ folder, count }, marks, onPicture, onProgress) {
+export function loadFilm({ folder, count }, marks, onPicture, onProgress, concurrency = 8) {
     const pictures = [];
     const order = [];
     const seen = new Set();
@@ -50,7 +50,7 @@ export function loadFilm({ folder, count }, marks, onPicture, onProgress) {
             after();
         }, after);
     };
-    for (let i = 0; i < 8; i++) step();
+    for (let i = 0; i < concurrency; i++) step();
 
     return {
         stop: () => {

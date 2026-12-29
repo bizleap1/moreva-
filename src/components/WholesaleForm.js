@@ -175,7 +175,7 @@ export default function WholesaleForm() {
         <label htmlFor="ws-msg">Message</label>
         <textarea
           id="ws-msg"
-          rows={4}
+          rows={3}
           placeholder="Share required form, packaging preferences, and delivery location."
           value={form.message}
           onChange={(e) => update("message", e.target.value)}
@@ -186,7 +186,7 @@ export default function WholesaleForm() {
       </div>
 
       <button type="submit" className="button inner-primary-btn b2b-submit">
-        Submit Wholesale Enquiry
+        Submit Enquiry
       </button>
 
       {statusNote && (

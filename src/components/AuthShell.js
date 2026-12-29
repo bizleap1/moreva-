@@ -6,12 +6,11 @@ export default function AuthShell({ title, subtitle, children }) {
       <div className="auth-card">
         <div className="auth-head">
           <img
-            className="auth-sprig"
-            src="/images/sprig.webp"
-            alt=""
-            width="64"
-            height="95"
-            aria-hidden="true"
+            className="auth-logo"
+            src="/images/logo.png"
+            alt="MOREVA"
+            width="544"
+            height="120"
           />
           <h1>{title}</h1>
           {subtitle && <p className="auth-subtitle">{subtitle}</p>}

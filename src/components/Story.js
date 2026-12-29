@@ -39,7 +39,8 @@ export default function Story() {
 
     const draw = () => {
       if (!reel) return;
-      wanted = Math.round(filmAt(current, film.stops) * (set.count - 1));
+      const activeStops = (set && set.stops) || film.stops;
+      wanted = Math.round(filmAt(current, activeStops) * (set.count - 1));
       const found = reel.nearest(wanted);
       const end = clamp((current - 3.25) / 0.65);
       const fit = end * end * (3 - 2 * end);
@@ -121,11 +122,12 @@ export default function Story() {
         set = wantedSet;
         reel = loadFilm(
           set,
-          film.stops,
+          (set && set.stops) || film.stops,
           (i) => {
             if (Math.abs(i - wanted) < Math.abs(shown - wanted) || shown < 0) wake();
           },
           (p) => window.dispatchEvent(new CustomEvent("film-progress", { detail: p })),
+          w < 800 ? 4 : 8,
         );
       }
       menuH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header")) || 72;

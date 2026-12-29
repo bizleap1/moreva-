@@ -7,6 +7,7 @@ export const faqs = [
   { q: "How much should I use?", a: "Half a teaspoon of powder per serving, or one tablet with water after meals. Always follow the directions on your pack." },
   { q: "How should I store MOREVA?", a: "Keep the pouch or bottle tightly closed in a cool, dry place away from direct sunlight." },
   { q: "Where is the moringa grown?", a: "On our own farm in Vidisha, Madhya Pradesh." },
+  { q: "Is MOREVA certified organic?", a: "Our farm is currently in its second year of organic conversion, so we do not claim certified organic status at this stage. We prepare naturally sourced farm inputs as part of our cultivation journey." },
   { q: "How are the leaves dried?", a: "In a solar tunnel dryer on the farm. Sunlight warms the air, and moving air carries the moisture away." },
   { q: "Is MOREVA FSSAI licensed?", a: `Yes. Our FSSAI licence number is ${site.fssai}.` },
   { q: "How do shipping, payments, and returns work?", a: `Orders of ₹${site.freeShippingFrom} or more ship free. Available payment options and shipping rates are shown at checkout. For order support or returns, email ${site.email} or call ${site.phone} with your order number.` },
