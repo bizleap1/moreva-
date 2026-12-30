@@ -46,6 +46,7 @@ const PILLARS = [
 const JOURNEY = [
   {
     step: "01",
+    tabLabel: "Our Farm",
     title: "Seed-to-Product Ownership",
     text: `Backed by ${site.company}, we own and manage our Vidisha moringa farm—handling sowing, cultivation, harvesting, washing, dehydration, milling, processing, and packaging ourselves.`,
     img: "/images/about/IMG-20250912-WA0054.jpg",
@@ -55,6 +56,7 @@ const JOURNEY = [
   },
   {
     step: "02",
+    tabLabel: "Harvesting",
     title: "Selective Leaf Harvesting",
     text: "Instead of breaking entire branches and processing them together, we selectively harvest the leaves themselves, avoiding stems and branches during harvesting.",
     img: "/images/harvest.webp",
@@ -64,6 +66,7 @@ const JOURNEY = [
   },
   {
     step: "03",
+    tabLabel: "Organic Conversion",
     title: "Organic Conversion Journey",
     text: "Our farm is currently in its second year of organic conversion, so we do not claim certified organic status. We prepare naturally sourced farm inputs as part of our cultivation approach.",
     img: "/images/about/IMG-20250912-WA0041.jpg",
@@ -73,6 +76,7 @@ const JOURNEY = [
   },
   {
     step: "04",
+    tabLabel: "Solar Drying",
     title: "Solar Tunnel Drying",
     text: "We dehydrate moringa leaves in a controlled solar tunnel dryer on the farm rather than relying on open-air drying.",
     img: "/images/about/1_743275ec-e2a0-4d6f-94c7-9d31772a6d4d.jpg",
@@ -82,6 +86,7 @@ const JOURNEY = [
   },
   {
     step: "05",
+    tabLabel: "Milling",
     title: "Stainless Steel Multi Mill",
     text: "For milling dried moringa leaves into powder, we use a stainless steel multi mill rather than a conventional pulverizer.",
     img: "/images/powder-bowl.webp",
@@ -91,6 +96,7 @@ const JOURNEY = [
   },
   {
     step: "06",
+    tabLabel: "Quality",
     title: "Hands-On Quality Approach",
     text: "We manage cultivation and processing directly. Internal laboratory reports without batch identification are not used as public-facing marketing proof.",
     img: "/images/founders.webp",
@@ -100,6 +106,7 @@ const JOURNEY = [
   },
   {
     step: "07",
+    tabLabel: "Traceability",
     title: "Developing Traceability Practices",
     text: "Our direct farm-to-processing connection supports our work toward structured traceability practices, without claiming an established batch-level traceability system today.",
     img: "/images/farm-rows.jpg",
@@ -152,32 +159,8 @@ export default function About() {
   return (
     <>
       {/* 1. Founders' Story */}
-      <section className="wrap about-hero-section" aria-labelledby="about-story-heading">
+      <section className="wrap about-section about-hero-section" aria-labelledby="about-story-heading">
         <div className="about-founders-grid">
-          <div className="about-founders-copy prose">
-            <h1 id="about-story-heading">From Agriculture to Everyday Wellness</h1>
-            <p className="lead">
-              MOREVA was born from a journey that began in agriculture, backed by{" "}
-              {site.company}, with a vision bigger than farming alone.
-            </p>
-            <h2>A mother-daughter entrepreneurial journey</h2>
-            <p>
-              Moringa stood out to us for its long history of use, versatility, and
-              relevance in everyday nutrition and wellness. Rather than selling moringa
-              as a raw agricultural commodity, we chose to sow our own seeds, build our
-              own processes, and stay involved from harvesting and washing to
-              dehydration, milling, processing, and packaging.
-            </p>
-            <h2>Connected to our origins</h2>
-            <p>
-              Turning an agricultural vision into a consumer brand has meant learning,
-              building infrastructure, and making thoughtful decisions together. Today,
-              we are focused on strengthening our agricultural practices, developing our
-              products, and earning consumer trust through honest, transparent
-              communication.
-            </p>
-          </div>
-
           <div className="about-founders-collage">
             <figure className="about-portrait-main">
               <Image
@@ -200,7 +183,7 @@ export default function About() {
                   priority
                 />
               </figure>
-              <figure className="about-portrait-sub">
+              <figure className="about-portrait-sub about-portrait-stagger">
                 <Image
                   src="/images/about/moreva-founder-daughter.jpg"
                   width={900}
@@ -212,12 +195,44 @@ export default function About() {
               </figure>
             </div>
           </div>
+
+          <div className="about-founders-intro prose">
+            <span className="about-kicker">Our Story</span>
+            <h1 id="about-story-heading">From Agriculture to Everyday Wellness</h1>
+            <p className="lead">
+              MOREVA was born from a journey that began in agriculture, backed by{" "}
+              {site.company}, with a vision bigger than farming alone.
+            </p>
+          </div>
+        </div>
+
+        <div className="about-founders-editorial">
+          <div className="prose">
+            <h2>A mother-daughter entrepreneurial journey</h2>
+            <p>
+              Moringa stood out to us for its long history of use, versatility, and
+              relevance in everyday nutrition and wellness. Rather than selling moringa
+              as a raw agricultural commodity, we chose to sow our own seeds, build our
+              own processes, and stay involved from harvesting and washing to
+              dehydration, milling, processing, and packaging.
+            </p>
+          </div>
+          <div className="prose">
+            <h2>Connected to our origins</h2>
+            <p>
+              Turning an agricultural vision into a consumer brand has meant learning,
+              building infrastructure, and making thoughtful decisions together. Today,
+              we are focused on strengthening our agricultural practices, developing our
+              products, and earning consumer trust through honest, transparent
+              communication.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* 2. Our Story, Philosophy & Promise */}
-      <section className="pale about-pillars-band" aria-label="Our Story, Philosophy and Promise">
-        <div className="wrap section">
+      <section className="about-pillars-band" aria-label="Our Story, Philosophy and Promise">
+        <div className="wrap about-section">
           <div className="about-pillars-grid">
             {PILLARS.map((item) => (
               <div key={item.title} className="about-pillar">
@@ -235,14 +250,14 @@ export default function About() {
 
       {/* 4. Our Inspiration */}
       <section className="pale about-inspiration-band" aria-labelledby="about-inspiration-heading">
-        <div className="wrap section">
+        <div className="wrap about-section">
           <div className="about-inspiration-grid">
             <figure className="about-inspiration-photo">
               <Image
                 src="/images/about/Guruji_Pic_2.jpg"
                 width={900}
                 height={1100}
-                sizes="(max-width: 799px) 100vw, 40vw"
+                sizes="(max-width: 799px) 100vw, 35vw"
                 alt="Mr. Rameshchandra L. Joshi, mentor and guiding light behind MOREVA"
                 loading="lazy"
               />
@@ -274,7 +289,7 @@ export default function About() {
       </section>
 
       {/* 5. Where MOREVA Begins */}
-      <section className="wrap section about-begins-section" aria-labelledby="about-begins-heading">
+      <section className="wrap about-section about-begins-section" aria-labelledby="about-begins-heading">
         <header className="sec-head about-begins-head">
           <h2 id="about-begins-heading">Where MOREVA Begins</h2>
           <p className="lead">
@@ -297,7 +312,7 @@ export default function About() {
           aria-hidden="true"
           loading="lazy"
         />
-        <div className="wrap about-closing-inner">
+        <div className="wrap about-section about-closing-inner">
           <h2 id="about-closing-heading">From Leaf to Life</h2>
           <p>
             From cultivation to processing, we believe every step matters. Our aim is
@@ -307,9 +322,14 @@ export default function About() {
           <p className="about-closing-tagline">
             Grown with care. Crafted with purpose. Made for everyday wellness.
           </p>
-          <Link href="/collections/products" className="about-closing-cta">
-            Explore MOREVA
-          </Link>
+          <div className="about-closing-actions">
+            <Link href="/collections/products" className="about-closing-cta">
+              Shop MOREVA
+            </Link>
+            <Link href="/pages/explore-moreva" className="about-closing-cta-secondary">
+              Explore MOREVA
+            </Link>
+          </div>
         </div>
       </section>
     </>

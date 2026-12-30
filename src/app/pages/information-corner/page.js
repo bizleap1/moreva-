@@ -11,36 +11,53 @@ export const metadata = {
 
 export default function Journal() {
   return (
-    <div className="wrap inner-page journal-page">
-      <header className="inner-head">
-        <h1>The Moreva Journal</h1>
-        <p className="lead">
-          Notes on moringa, our farm-to-product process, everyday wellness, and the
-          MOREVA journey.
-        </p>
-      </header>
-
-      <JournalClient articles={journalArticles} categories={journalCategories} />
-
-      <section
-        className="journal-faq-section"
-        aria-labelledby="journal-faqs-heading"
-      >
-        <div className="faq-layout">
-          <h2 id="journal-faqs-heading">Know More About Moringa</h2>
-          <Faqs items={journalFaqs} />
-          <div className="faq-support journal-faq-visual" aria-hidden="true">
-            <img
-              className="faq-sprig"
-              src="/images/sprig.webp"
-              alt=""
-              width="140"
-              height="208"
-              loading="lazy"
-            />
+    <>
+      <header className="journal-hero-band">
+        <div className="wrap journal-hero-inner">
+          <div className="journal-hero-copy">
+            <span className="journal-hero-accent" aria-hidden="true" />
+            <h1>The MOREVA Journal</h1>
+            <p className="lead">
+              Notes on moringa, our farm-to-product process, everyday wellness, and the
+              MOREVA journey.
+            </p>
           </div>
         </div>
-      </section>
-    </div>
+        <div className="journal-hero-leaf-wrap" aria-hidden="true">
+          <img
+            className="journal-hero-leaf"
+            src="/images/sprig.webp"
+            alt=""
+            width="140"
+            height="208"
+          />
+        </div>
+      </header>
+
+      <div className="wrap inner-page journal-page">
+        <JournalClient articles={journalArticles} categories={journalCategories} />
+
+        <section
+          className="journal-faq-section"
+          aria-labelledby="journal-faqs-heading"
+        >
+          <div className="journal-faq-layout">
+            <div className="journal-faq-left">
+              <h2 id="journal-faqs-heading">Know More About Moringa</h2>
+              <img
+                className="journal-faq-sprig"
+                src="/images/sprig.webp"
+                alt=""
+                width="140"
+                height="208"
+                aria-hidden="true"
+                loading="lazy"
+              />
+            </div>
+            <Faqs items={journalFaqs} />
+          </div>
+        </section>
+      </div>
+    </>
   );
 }

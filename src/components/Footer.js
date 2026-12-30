@@ -57,6 +57,7 @@ export default function Footer() {
         <nav aria-label="Company">
           <h2>Company</h2>
           <Link href="/pages/about-us">Our Story</Link>
+          <Link href="/pages/explore-moreva">Explore MOREVA</Link>
           <Link href="/pages/information-corner">Journal</Link>
           <Link href="/pages/jivanti">Wholesale</Link>
         </nav>

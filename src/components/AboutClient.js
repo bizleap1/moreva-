@@ -5,91 +5,113 @@ import Image from "next/image";
 
 export function WhatMakesDifferent({ items = [] }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const current = items[activeIndex] || items[0];
+
+  if (!items.length) return null;
+  const activeItem = items[activeIndex] || items[0];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + items.length) % items.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % items.length);
+  };
 
   return (
     <section className="about-diff-section" aria-labelledby="about-diff-heading">
-      <div className="wrap section">
-        <header className="sec-head about-diff-head">
+      <div className="about-diff-wrap">
+        <header className="about-diff-head">
           <h2 id="about-diff-heading">What Makes MOREVA Different?</h2>
         </header>
 
-        <div className="about-diff-grid">
-          <div className="about-diff-media" aria-hidden="true">
-            {items.map((item, idx) => (
-              <div
+        <div className="about-tabs-bar" role="tablist" aria-label="What makes MOREVA different">
+          {items.map((item, idx) => {
+            const isActive = activeIndex === idx;
+            return (
+              <button
                 key={item.step}
-                className={
-                  idx === activeIndex
-                    ? "about-diff-frame is-active"
-                    : "about-diff-frame"
-                }
+                type="button"
+                role="tab"
+                id={`about-tab-${idx}`}
+                aria-selected={isActive}
+                aria-controls={`about-tabpanel-${idx}`}
+                className={isActive ? "about-tab is-active" : "about-tab"}
+                onClick={() => setActiveIndex(idx)}
               >
-                <Image
-                  src={item.img}
-                  width={item.width}
-                  height={item.height}
-                  sizes="(max-width: 799px) 100vw, 44vw"
-                  alt=""
-                  loading={idx === 0 ? "eager" : "lazy"}
-                />
-              </div>
-            ))}
+                {item.tabLabel}
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          key={activeItem.step}
+          id={`about-tabpanel-${activeIndex}`}
+          role="tabpanel"
+          aria-labelledby={`about-tab-${activeIndex}`}
+          className="about-tab-panel"
+        >
+          <div className="about-tab-media">
+            <Image
+              src={activeItem.img}
+              width={activeItem.width}
+              height={activeItem.height}
+              sizes="(max-width: 799px) 100vw, 48vw"
+              alt={activeItem.alt}
+              priority={activeIndex === 0}
+            />
           </div>
-
-          <div className="about-diff-list">
-            {items.map((item, idx) => {
-              const isOpen = activeIndex === idx;
-              return (
-                <div
-                  key={item.step}
-                  className={
-                    isOpen ? "about-diff-item is-open" : "about-diff-item"
-                  }
+          <div className="about-tab-copy">
+            <span className="about-kicker">
+              {activeItem.step} · {activeItem.tabLabel}
+            </span>
+            <h3>{activeItem.title}</h3>
+            <p>{activeItem.text}</p>
+            <div className="about-tab-nav">
+              <button
+                type="button"
+                className="about-tab-arrow"
+                aria-label="Previous step"
+                onClick={handlePrev}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
                 >
-                  <h3 className="faq-heading">
-                    <button
-                      type="button"
-                      className="faq-trigger"
-                      aria-expanded={isOpen}
-                      onClick={() => setActiveIndex(idx)}
-                    >
-                      <span>{item.title}</span>
-                      <svg
-                        className="faq-chevron"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </button>
-                  </h3>
-
-                  <div className="faq-panel" aria-hidden={!isOpen}>
-                    <div className="faq-panel-inner">
-                      <div className="about-diff-mobile-img">
-                        <Image
-                          src={item.img}
-                          width={item.width}
-                          height={item.height}
-                          sizes="92vw"
-                          alt={item.alt}
-                          loading="lazy"
-                        />
-                      </div>
-                      <p>{item.text}</p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <span className="about-tab-counter">
+                {activeIndex + 1} / {items.length}
+              </span>
+              <button
+                type="button"
+                className="about-tab-arrow"
+                aria-label="Next step"
+                onClick={handleNext}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -119,70 +141,27 @@ export function FarmBeginGallery({ photos = [] }) {
 
   if (photos.length < 6) return null;
 
-  const [lead, sup1, sup2, ...bottomRow] = photos;
-
   return (
     <>
       <div className="about-begins-grid">
-        <div className="about-begins-top">
+        {photos.map((p) => (
           <button
+            key={p.src}
             type="button"
-            className="about-photo-btn about-photo-lead"
-            onClick={() => setSelected(lead)}
-            aria-label={`View ${lead.alt}`}
+            className="about-photo-btn"
+            onClick={() => setSelected(p)}
+            aria-label={`View ${p.alt}`}
           >
             <Image
-              src={lead.src}
-              width={lead.width}
-              height={lead.height}
-              sizes="(max-width: 799px) 100vw, 64vw"
-              alt={lead.alt}
+              src={p.src}
+              width={p.width}
+              height={p.height}
+              sizes="(max-width: 1024px) 48vw, 31vw"
+              alt={p.alt}
               loading="lazy"
             />
           </button>
-
-          <div className="about-begins-stack">
-            {[sup1, sup2].map((p) => (
-              <button
-                key={p.src}
-                type="button"
-                className="about-photo-btn"
-                onClick={() => setSelected(p)}
-                aria-label={`View ${p.alt}`}
-              >
-                <Image
-                  src={p.src}
-                  width={p.width}
-                  height={p.height}
-                  sizes="(max-width: 799px) 50vw, 30vw"
-                  alt={p.alt}
-                  loading="lazy"
-                />
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="about-begins-bottom">
-          {bottomRow.map((p) => (
-            <button
-              key={p.src}
-              type="button"
-              className="about-photo-btn"
-              onClick={() => setSelected(p)}
-              aria-label={`View ${p.alt}`}
-            >
-              <Image
-                src={p.src}
-                width={p.width}
-                height={p.height}
-                sizes="(max-width: 799px) 100vw, 32vw"
-                alt={p.alt}
-                loading="lazy"
-              />
-            </button>
-          ))}
-        </div>
+        ))}
       </div>
 
       <dialog

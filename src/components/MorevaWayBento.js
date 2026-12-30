@@ -25,15 +25,19 @@ export default function MorevaWayBento() {
           <div className="bento-right">
             <div className="bento-upper">
               <a href="#wall-of-love" className="bento-card bento-rating">
-                <strong className="bento-score">{reviews.rating.toFixed(1)}</strong>
-                <span className="bento-stars" aria-hidden="true">
-                  ★★★★★
-                </span>
-                <span className="bento-rating-sub">
-                  Rated by {reviews.total} customers
-                </span>
+                <div className="bento-rating-top">
+                  <strong className="bento-score">{reviews.rating.toFixed(1)}</strong>
+                  <div className="bento-rating-meta">
+                    <span className="bento-stars" aria-label={`${reviews.rating.toFixed(1)} out of 5 stars`}>
+                      ★★★★★
+                    </span>
+                    <span className="bento-rating-sub">
+                      Based on {reviews.total} customer reviews
+                    </span>
+                  </div>
+                </div>
                 <span className="bento-card-link">
-                  <span>Read reviews</span>
+                  <span>Read Reviews</span>
                   <span className="bento-arrow" aria-hidden="true">→</span>
                 </span>
               </a>
@@ -65,7 +69,7 @@ export default function MorevaWayBento() {
                   Contact Us
                 </Link>
               </div>
-              <Link href="/pages/about-us" className="text-link bento-explore-link">
+              <Link href="/pages/explore-moreva" className="text-link bento-explore-link">
                 <span>Explore MOREVA</span>
                 <span className="bento-arrow" aria-hidden="true">→</span>
               </Link>

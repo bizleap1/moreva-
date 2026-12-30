@@ -153,7 +153,7 @@ export default function WhyMorevaJourney() {
       </div>
 
       <div className="journey-cta-row">
-        <Link href="/collections/products" className="journey-cta">
+        <Link href="/pages/explore-moreva" className="journey-cta">
           Explore MOREVA
         </Link>
       </div>

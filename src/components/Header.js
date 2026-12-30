@@ -12,7 +12,7 @@ const links = [
   ["Home", "/"],
   ["Shop", "/collections/products"],
   ["Our Story", "/pages/about-us"],
-  ["Explore MOREVA", "/#shop"],
+  ["Explore MOREVA", "/pages/explore-moreva"],
   ["Journal", "/pages/information-corner"],
   ["Jivanti", "/pages/jivanti"],
 ];
@@ -287,10 +287,18 @@ export default function Header() {
                   onMouseEnter={() => openShopMenu(true)}
                   onMouseLeave={scheduleShopClose}
                 >
+                  <Link
+                    href={href}
+                    className={active ? "nav-shop-link is-active" : "nav-shop-link"}
+                    onClick={() => setShopOpen(false)}
+                  >
+                    Shop
+                  </Link>
                   <button
                     ref={shopBtnRef}
                     type="button"
-                    className={active ? "nav-shop-btn is-active" : "nav-shop-btn"}
+                    className="nav-shop-chevron-btn"
+                    aria-label="Toggle Shop menu"
                     aria-expanded={shopOpen}
                     aria-controls="shop-mega-menu"
                     onClick={() => {
@@ -303,7 +311,6 @@ export default function Header() {
                       setShopOpen((o) => !o);
                     }}
                   >
-                    <span>Shop</span>
                     <svg
                       className="nav-shop-chevron"
                       width="13"
@@ -413,28 +420,44 @@ export default function Header() {
                   if (name === "Shop") {
                     return (
                       <div key={href} className="mobile-shop-group">
-                        <button
-                          type="button"
-                          className={mobileShopOpen ? "mobile-shop-toggle is-open" : "mobile-shop-toggle"}
-                          aria-expanded={mobileShopOpen}
-                          onClick={() => setMobileShopOpen((o) => !o)}
-                        >
-                          <span>Shop</span>
-                          <svg
-                            className="mobile-shop-chevron"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
+                        <div className="mobile-shop-row">
+                          <Link
+                            href={href}
+                            className={active ? "mobile-shop-link is-active" : "mobile-shop-link"}
+                            onClick={() => {
+                              setMenuOpen(false);
+                              setMobileShopOpen(false);
+                            }}
                           >
-                            <path d="m6 9 6 6 6-6" />
-                          </svg>
-                        </button>
+                            Shop
+                          </Link>
+                          <button
+                            type="button"
+                            className={
+                              mobileShopOpen
+                                ? "mobile-shop-chevron-btn is-open"
+                                : "mobile-shop-chevron-btn"
+                            }
+                            aria-label="Toggle Shop submenu"
+                            aria-expanded={mobileShopOpen}
+                            onClick={() => setMobileShopOpen((o) => !o)}
+                          >
+                            <svg
+                              className="mobile-shop-chevron"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m6 9 6 6 6-6" />
+                            </svg>
+                          </button>
+                        </div>
 
                         {mobileShopOpen && (
                           <div className="mobile-shop-sub">
